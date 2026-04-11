@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Frontlend/EstilosLogin.css">
+    <link rel="icon" href="Img/logo del icon.png" type="image/png">
+    <title>Iniciar Sesión</title>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h2 class="login-title">Iniciar Sesión</h2>
+            
+            <!-- Mensaje de error si existe -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            
+            <form action="Backend/IniciarSesion.php" method="post">
+                <div class="form-group">
+                    <label for="usuario">Usuario o Correo:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contrasena">Contraseña:</label>
+                    <input type="password" id="contrasena" name="contrasena" placeholder="Ingresa tu contraseña">
+                </div>
+                
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Recuérdame</label>
+                </div>
+                
+                <button type="submit" class="btn-login">Ingresar</button>
+            </form>
+            
+            <div class="form-footer">
+                <a href="#forgot-password" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                <p>¿No tienes cuenta? <a href="#register" class="register-link">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar mensaje de error si viene de PHP
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            
+            if (error) {
+                const errorDiv = document.getElementById('error-message');
+                errorDiv.textContent = decodeURIComponent(error);
+                errorDiv.style.display = 'block';
+                // Limpiar URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        });
+    </script>
+</body>
+</html>
